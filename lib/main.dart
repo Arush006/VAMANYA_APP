@@ -1,0 +1,28 @@
+import 'package:flutter/material.dart';
+import 'screens/auth/login_screen.dart';
+import 'screens/auth/signup_screen.dart';
+
+void main() {
+  runApp(const AyurSutraApp());
+}
+
+class AyurSutraApp extends StatelessWidget {
+  const AyurSutraApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'AyurSutra',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        primarySwatch: Colors.teal,
+        useMaterial3: true,
+      ),
+      initialRoute: '/',
+      routes: {
+        '/': (context) => const LoginScreen(),
+        '/signup': (context) => const SignUpScreen(),
+      },
+    );
+  }
+}

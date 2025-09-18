@@ -1,0 +1,13 @@
+{
+  "app_title": "AyurSutra",
+  "welcome": "Welcome",
+  "login": "Login",
+  "signup": "Sign Up",
+  "doctor": "Doctor",
+  "patient": "Patient",
+  "dashboard": "Dashboard",
+  "schedule": "Schedule",
+  "feedback": "Feedback",
+  "notifications": "Notifications",
+  "voice_bot": "Voice Bot"
+}
