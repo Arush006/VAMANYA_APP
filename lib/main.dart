@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'screens/auth/login_screen.dart';
 import 'screens/auth/signup_screen.dart';
+import 'screens/doctor/doctor_dashboard_screen.dart';
 
 void main() {
   runApp(const AyurSutraApp());
@@ -22,6 +23,7 @@ class AyurSutraApp extends StatelessWidget {
       routes: {
         '/': (context) => const LoginScreen(),
         '/signup': (context) => const SignUpScreen(),
+        '/doctor-dashboard': (context) => const DoctorDashboardScreen(),
       },
     );
   }

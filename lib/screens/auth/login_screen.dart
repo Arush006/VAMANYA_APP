@@ -304,7 +304,19 @@ class _LoginScreenState extends State<LoginScreen> {
                 height: 50,
                 child: ElevatedButton(
                   onPressed: () {
-                    // TODO: Implement login logic
+                    // Check if doctor is selected and navigate to doctor dashboard
+                    if (!_isPatientSelected) {
+                      // Doctor login - navigate to doctor dashboard
+                      Navigator.pushReplacementNamed(context, '/doctor-dashboard');
+                    } else {
+                      // Patient login - TODO: Add patient dashboard navigation
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Patient dashboard coming soon!'),
+                          backgroundColor: Color(0xFF00B4A6),
+                        ),
+                      );
+                    }
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF00B4A6),
