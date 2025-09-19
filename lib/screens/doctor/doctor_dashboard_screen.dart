@@ -17,20 +17,54 @@ class _DoctorDashboardScreenState extends State<DoctorDashboardScreen> {
       appBar: AppBar(
         backgroundColor: const Color(0xFF00B4A6), // Teal theme like login
         elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.menu, color: Colors.white),
-          onPressed: () {},
+        automaticallyImplyLeading: false, // Remove back button/menu
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            // Circular logo
+            Container(
+              width: 35,
+              height: 35,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.1),
+                    blurRadius: 4,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(17.5),
+                child: Image.asset(
+                  'assets/images/AYUR-SUTRA-LOGO.png',
+                  fit: BoxFit.contain,
+                  errorBuilder: (context, error, stackTrace) {
+                    // Fallback to icon if image not found
+                    return const Icon(
+                      Icons.spa,
+                      color: Color(0xFF00B4A6),
+                      size: 20,
+                    );
+                  },
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            const Text(
+              'AYUR-SUTRA',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                letterSpacing: 1.2,
+              ),
+            ),
+          ],
         ),
-        title: const Text(
-          'AYUR-SUTRA',
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            letterSpacing: 1.2,
-          ),
-        ),
-        centerTitle: true,
+        centerTitle: false,
         actions: [
           IconButton(
             icon: const Icon(Icons.notifications_none, color: Colors.white),
@@ -56,9 +90,9 @@ class _DoctorDashboardScreenState extends State<DoctorDashboardScreen> {
                 color: Color(0xFFBC5202), // Orange color like login title
               ),
             ),
-            
+
             const SizedBox(height: 25),
-            
+
             // Upcoming Sessions Section
             const Text(
               'Upcoming Sessions',
@@ -68,9 +102,9 @@ class _DoctorDashboardScreenState extends State<DoctorDashboardScreen> {
                 color: Color(0xFF00B4A6), // Teal color
               ),
             ),
-            
+
             const SizedBox(height: 15),
-            
+
             // Sessions Table
             Container(
               decoration: BoxDecoration(
@@ -88,7 +122,8 @@ class _DoctorDashboardScreenState extends State<DoctorDashboardScreen> {
                 children: [
                   // Table Header
                   Container(
-                    padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 16),
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 15, horizontal: 16),
                     decoration: const BoxDecoration(
                       color: Color(0xFF00B4A6), // Teal header background
                       borderRadius: BorderRadius.only(
@@ -105,7 +140,8 @@ class _DoctorDashboardScreenState extends State<DoctorDashboardScreen> {
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
-                              color: Colors.white, // White text on teal background
+                              color:
+                                  Colors.white, // White text on teal background
                             ),
                           ),
                         ),
@@ -144,17 +180,20 @@ class _DoctorDashboardScreenState extends State<DoctorDashboardScreen> {
                       ],
                     ),
                   ),
-                  
+
                   // Table Rows
-                  _buildSessionRow('Sophia Clark', 'Shirodhara', 'July 20, 2024,\n10:00 AM', 'Scheduled', Colors.orange),
-                  _buildSessionRow('Ethan Bennett', 'Abhyanga', 'July 20, 2024,\n2:00 PM', 'Confirmed', Colors.green),
-                  _buildSessionRow('Olivia Hayes', 'Swedana', 'July 21, 2024,\n9:00 AM', 'Scheduled', Colors.orange),
+                  _buildSessionRow('Sophia Clark', 'Shirodhara',
+                      'July 20, 2024,\n10:00 AM', 'Scheduled', Colors.orange),
+                  _buildSessionRow('Ethan Bennett', 'Abhyanga',
+                      'July 20, 2024,\n2:00 PM', 'Confirmed', Colors.green),
+                  _buildSessionRow('Olivia Hayes', 'Swedana',
+                      'July 21, 2024,\n9:00 AM', 'Scheduled', Colors.orange),
                 ],
               ),
             ),
-            
+
             const SizedBox(height: 30),
-            
+
             // Patient Progress Section
             const Text(
               'Patient Progress',
@@ -164,9 +203,9 @@ class _DoctorDashboardScreenState extends State<DoctorDashboardScreen> {
                 color: Color(0xFF00B4A6), // Teal color
               ),
             ),
-            
+
             const SizedBox(height: 15),
-            
+
             // Overall Progress
             const Text(
               'Overall Progress',
@@ -175,9 +214,9 @@ class _DoctorDashboardScreenState extends State<DoctorDashboardScreen> {
                 color: Color(0xFF6B7280),
               ),
             ),
-            
+
             const SizedBox(height: 10),
-            
+
             // Progress Percentage
             Row(
               crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -193,9 +232,11 @@ class _DoctorDashboardScreenState extends State<DoctorDashboardScreen> {
                 ),
                 const SizedBox(width: 10),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF00B4A6).withOpacity(0.1), // Teal background
+                    color: const Color(0xFF00B4A6)
+                        .withOpacity(0.1), // Teal background
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: const Text(
@@ -209,9 +250,9 @@ class _DoctorDashboardScreenState extends State<DoctorDashboardScreen> {
                 ),
               ],
             ),
-            
+
             const SizedBox(height: 25),
-            
+
             // Chart Container
             Container(
               height: 300,
@@ -230,10 +271,11 @@ class _DoctorDashboardScreenState extends State<DoctorDashboardScreen> {
                   width: 1,
                 ),
               ),
-              child: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
                 child: Container(
-                  width: 250,
-                  height: 200,
+                  width: double.infinity,
+                  height: double.infinity,
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(8),
@@ -254,12 +296,12 @@ class _DoctorDashboardScreenState extends State<DoctorDashboardScreen> {
                         const Text(
                           'PATIENT PROGRESS TIMELINE CHART',
                           style: TextStyle(
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color: Color(0xFF6B7280),
                           ),
                         ),
-                        const SizedBox(height: 10),
+                        const SizedBox(height: 16),
                         Expanded(
                           child: CustomPaint(
                             size: const Size(double.infinity, double.infinity),
@@ -275,44 +317,66 @@ class _DoctorDashboardScreenState extends State<DoctorDashboardScreen> {
           ],
         ),
       ),
-      bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFF00B4A6),
-        unselectedItemColor: const Color(0xFF9CA3AF),
-        currentIndex: _selectedIndex,
-        onTap: (index) {
-          setState(() {
-            _selectedIndex = index;
-          });
-        },
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home_outlined),
-            label: 'Home',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.chat_bubble_outline),
-            label: 'Chat',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.access_time),
-            label: 'Therapies',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.bar_chart_outlined),
-            label: 'Reports',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.more_horiz),
-            label: 'AI bot',
-          ),
-        ],
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.1),
+              blurRadius: 8,
+              offset: const Offset(0, -2),
+            ),
+          ],
+        ),
+        child: BottomNavigationBar(
+          type: BottomNavigationBarType.fixed,
+          backgroundColor: Colors.white,
+          selectedItemColor: const Color(0xFF00B4A6),
+          unselectedItemColor: const Color(0xFF9CA3AF),
+          currentIndex: _selectedIndex,
+          elevation: 0,
+          onTap: (index) {
+            setState(() {
+              _selectedIndex = index;
+            });
+
+            // Navigate to different screens based on selected index
+            if (index == 1) {
+              // Patients tab
+              Navigator.pushReplacementNamed(context, '/doctor-patients');
+            } else if (index == 2) {
+              // Therapies tab
+              Navigator.pushReplacementNamed(context, '/doctor-therapies');
+            } else if (index == 3) {
+              // Reports tab
+              Navigator.pushReplacementNamed(context, '/doctor-reports');
+            }
+          },
+          items: const [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.home_outlined),
+              label: 'Home',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.people_outline),
+              label: 'Patients',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.access_time),
+              label: 'Therapies',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.bar_chart_outlined),
+              label: 'Reports',
+            ),
+          ],
+        ),
       ),
     );
   }
 
-  Widget _buildSessionRow(String patient, String therapy, String dateTime, String status, Color statusColor) {
+  Widget _buildSessionRow(String patient, String therapy, String dateTime,
+      String status, Color statusColor) {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
       decoration: const BoxDecoration(

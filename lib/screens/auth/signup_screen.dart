@@ -9,7 +9,7 @@ class SignUpScreen extends StatefulWidget {
 
 class _SignUpScreenState extends State<SignUpScreen> {
   final _fullNameController = TextEditingController();
-  final _emailController = TextEditingController();
+  final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
   bool _isPatientSelected = true; // Patient is selected by default
@@ -19,7 +19,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
   @override
   void dispose() {
     _fullNameController.dispose();
-    _emailController.dispose();
+    _usernameController.dispose();
     _passwordController.dispose();
     _confirmPasswordController.dispose();
     super.dispose();
@@ -36,7 +36,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const Spacer(flex: 1),
-              
+
               // App Logo - Circular with Shadow like in image
               Container(
                 width: 150,
@@ -78,9 +78,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
                 ),
               ),
-              
+
               const SizedBox(height: 20),
-              
+
               // App Title
               const Text(
                 'AYUR-SUTRA',
@@ -91,9 +91,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   letterSpacing: 1.5,
                 ),
               ),
-              
+
               const SizedBox(height: 8),
-              
+
               // Subtitle in Hindi
               const Text(
                 'जीवन की शुद्धि का सूत्र',
@@ -103,9 +103,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   fontWeight: FontWeight.w400,
                 ),
               ),
-              
+
               const SizedBox(height: 30),
-              
+
               // User Type Selection
               Row(
                 children: [
@@ -119,13 +119,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       child: Container(
                         padding: const EdgeInsets.symmetric(vertical: 20),
                         decoration: BoxDecoration(
-                          color: !_isPatientSelected 
-                            ? const Color(0xFF00B4A6).withOpacity(0.1)
-                            : Colors.transparent,
+                          color: !_isPatientSelected
+                              ? const Color(0xFF00B4A6).withOpacity(0.1)
+                              : Colors.transparent,
                           border: Border.all(
-                            color: !_isPatientSelected 
-                              ? const Color(0xFF00B4A6)
-                              : const Color(0xFFE2E8F0),
+                            color: !_isPatientSelected
+                                ? const Color(0xFF00B4A6)
+                                : const Color(0xFFE2E8F0),
                             width: 2,
                           ),
                           borderRadius: BorderRadius.circular(12),
@@ -135,9 +135,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             Icon(
                               Icons.medical_services_outlined,
                               size: 30,
-                              color: !_isPatientSelected 
-                                ? const Color(0xFF00B4A6)
-                                : const Color.fromARGB(255, 0, 0, 0),
+                              color: !_isPatientSelected
+                                  ? const Color(0xFF00B4A6)
+                                  : const Color.fromARGB(255, 0, 0, 0),
                             ),
                             const SizedBox(height: 8),
                             Text(
@@ -145,9 +145,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w600,
-                                color: !_isPatientSelected 
-                                  ? const Color(0xFF00B4A6)
-                                  : const Color.fromARGB(255, 0, 0, 0),
+                                color: !_isPatientSelected
+                                    ? const Color(0xFF00B4A6)
+                                    : const Color.fromARGB(255, 0, 0, 0),
                               ),
                             ),
                           ],
@@ -155,9 +155,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       ),
                     ),
                   ),
-                  
                   const SizedBox(width: 20),
-                  
                   Expanded(
                     child: GestureDetector(
                       onTap: () {
@@ -168,13 +166,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       child: Container(
                         padding: const EdgeInsets.symmetric(vertical: 20),
                         decoration: BoxDecoration(
-                          color: _isPatientSelected 
-                            ? const Color(0xFF00B4A6).withOpacity(0.1)
-                            : Colors.transparent,
+                          color: _isPatientSelected
+                              ? const Color(0xFF00B4A6).withOpacity(0.1)
+                              : Colors.transparent,
                           border: Border.all(
-                            color: _isPatientSelected 
-                              ? const Color(0xFF00B4A6)
-                              : const Color(0xFFE2E8F0),
+                            color: _isPatientSelected
+                                ? const Color(0xFF00B4A6)
+                                : const Color(0xFFE2E8F0),
                             width: 2,
                           ),
                           borderRadius: BorderRadius.circular(12),
@@ -184,9 +182,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             Icon(
                               Icons.person_outline,
                               size: 30,
-                              color: _isPatientSelected 
-                                ? const Color(0xFF00B4A6)
-                                : const Color.fromARGB(255, 0, 0, 0),
+                              color: _isPatientSelected
+                                  ? const Color(0xFF00B4A6)
+                                  : const Color.fromARGB(255, 0, 0, 0),
                             ),
                             const SizedBox(height: 8),
                             Text(
@@ -194,9 +192,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w600,
-                                color: _isPatientSelected 
-                                  ? const Color(0xFF00B4A6)
-                                  : const Color.fromARGB(255, 0, 0, 0),
+                                color: _isPatientSelected
+                                    ? const Color(0xFF00B4A6)
+                                    : const Color.fromARGB(255, 0, 0, 0),
                               ),
                             ),
                           ],
@@ -206,9 +204,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
                 ],
               ),
-              
+
               const SizedBox(height: 25),
-              
+
               // Full Name Field
               Container(
                 decoration: BoxDecoration(
@@ -236,10 +234,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
                 ),
               ),
-              
+
               const SizedBox(height: 15),
-              
-              // Email Field
+
+              // Username Field
               Container(
                 decoration: BoxDecoration(
                   color: Colors.white,
@@ -247,13 +245,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   border: Border.all(color: const Color(0xFFE2E8F0)),
                 ),
                 child: TextField(
-                  controller: _emailController,
+                  controller: _usernameController,
                   decoration: const InputDecoration(
                     prefixIcon: Icon(
-                      Icons.email_outlined,
+                      Icons.person_outline,
                       color: Color(0xFF718096),
                     ),
-                    hintText: 'Email',
+                    hintText: 'Username',
                     hintStyle: TextStyle(
                       color: Color(0xFFA0AEC0),
                       fontSize: 16,
@@ -266,9 +264,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
                 ),
               ),
-              
+
               const SizedBox(height: 15),
-              
+
               // Password Field
               Container(
                 decoration: BoxDecoration(
@@ -286,9 +284,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     ),
                     suffixIcon: IconButton(
                       icon: Icon(
-                        _isPasswordVisible 
-                          ? Icons.visibility_off_outlined
-                          : Icons.visibility_outlined,
+                        _isPasswordVisible
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
                         color: const Color(0xFF718096),
                       ),
                       onPressed: () {
@@ -310,9 +308,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
                 ),
               ),
-              
+
               const SizedBox(height: 15),
-              
+
               // Confirm Password Field
               Container(
                 decoration: BoxDecoration(
@@ -330,14 +328,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     ),
                     suffixIcon: IconButton(
                       icon: Icon(
-                        _isConfirmPasswordVisible 
-                          ? Icons.visibility_off_outlined
-                          : Icons.visibility_outlined,
+                        _isConfirmPasswordVisible
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
                         color: const Color(0xFF718096),
                       ),
                       onPressed: () {
                         setState(() {
-                          _isConfirmPasswordVisible = !_isConfirmPasswordVisible;
+                          _isConfirmPasswordVisible =
+                              !_isConfirmPasswordVisible;
                         });
                       },
                     ),
@@ -354,9 +353,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
                 ),
               ),
-              
+
               const SizedBox(height: 25),
-              
+
               // Sign Up Button
               SizedBox(
                 width: double.infinity,
@@ -382,9 +381,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
                 ),
               ),
-              
+
               const Spacer(flex: 1),
-              
+
               // Log In Link
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -411,7 +410,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
                 ],
               ),
-              
+
               const Spacer(flex: 1),
             ],
           ),

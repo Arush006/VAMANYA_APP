@@ -8,14 +8,14 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final _emailController = TextEditingController();
+  final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _isPatientSelected = true; // Patient is selected by default
   bool _isPasswordVisible = false;
 
   @override
   void dispose() {
-    _emailController.dispose();
+    _usernameController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
@@ -31,7 +31,7 @@ class _LoginScreenState extends State<LoginScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const Spacer(flex: 1),
-              
+
               // App Logo
               Container(
                 width: 150,
@@ -73,9 +73,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
               ),
-              
+
               const SizedBox(height: 15),
-              
+
               // App Title
               const Text(
                 'AYUR-SUTRA',
@@ -86,9 +86,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   letterSpacing: 1.5,
                 ),
               ),
-              
+
               const SizedBox(height: 8),
-              
+
               // Subtitle
               const Text(
                 'जीवन की शुद्धि का सूत्र',
@@ -98,9 +98,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   fontWeight: FontWeight.w400,
                 ),
               ),
-              
+
               const SizedBox(height: 20),
-              
+
               // User Type Selection
               Row(
                 children: [
@@ -114,13 +114,13 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: Container(
                         padding: const EdgeInsets.symmetric(vertical: 20),
                         decoration: BoxDecoration(
-                          color: !_isPatientSelected 
-                            ? const Color.fromRGBO(0, 180, 166, 0.1)
-                            : Colors.transparent,
-                          border: Border.all(
-                            color: !_isPatientSelected 
-                              ? const Color(0xFF00B4A6)
+                          color: !_isPatientSelected
+                              ? const Color.fromRGBO(0, 180, 166, 0.1)
                               : Colors.transparent,
+                          border: Border.all(
+                            color: !_isPatientSelected
+                                ? const Color(0xFF00B4A6)
+                                : Colors.transparent,
                             width: 2,
                           ),
                           borderRadius: BorderRadius.circular(12),
@@ -130,9 +130,9 @@ class _LoginScreenState extends State<LoginScreen> {
                             Icon(
                               Icons.medical_services_outlined,
                               size: 40,
-                              color: !_isPatientSelected 
-                                ? const Color(0xFF00B4A6)
-                                : const Color.fromARGB(255, 0, 0, 0),
+                              color: !_isPatientSelected
+                                  ? const Color(0xFF00B4A6)
+                                  : const Color.fromARGB(255, 0, 0, 0),
                             ),
                             const SizedBox(height: 12),
                             Text(
@@ -140,9 +140,9 @@ class _LoginScreenState extends State<LoginScreen> {
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w600,
-                                color: !_isPatientSelected 
-                                  ? const Color(0xFF00B4A6)
-                                  : const Color.fromARGB(255, 0, 0, 0),
+                                color: !_isPatientSelected
+                                    ? const Color(0xFF00B4A6)
+                                    : const Color.fromARGB(255, 0, 0, 0),
                               ),
                             ),
                           ],
@@ -150,9 +150,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                   ),
-                  
                   const SizedBox(width: 20),
-                  
                   Expanded(
                     child: GestureDetector(
                       onTap: () {
@@ -163,13 +161,13 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: Container(
                         padding: const EdgeInsets.symmetric(vertical: 20),
                         decoration: BoxDecoration(
-                          color: _isPatientSelected 
-                            ? const Color.fromRGBO(0, 180, 166, 0.1)
-                            : Colors.transparent,
-                          border: Border.all(
-                            color: _isPatientSelected 
-                              ? const Color(0xFF00B4A6)
+                          color: _isPatientSelected
+                              ? const Color.fromRGBO(0, 180, 166, 0.1)
                               : Colors.transparent,
+                          border: Border.all(
+                            color: _isPatientSelected
+                                ? const Color(0xFF00B4A6)
+                                : Colors.transparent,
                             width: 2,
                           ),
                           borderRadius: BorderRadius.circular(12),
@@ -179,9 +177,9 @@ class _LoginScreenState extends State<LoginScreen> {
                             Icon(
                               Icons.person_outline,
                               size: 40,
-                              color: _isPatientSelected 
-                                ? const Color(0xFF00B4A6)
-                                : const Color.fromARGB(255, 0, 0, 0),
+                              color: _isPatientSelected
+                                  ? const Color(0xFF00B4A6)
+                                  : const Color.fromARGB(255, 0, 0, 0),
                             ),
                             const SizedBox(height: 12),
                             Text(
@@ -189,9 +187,9 @@ class _LoginScreenState extends State<LoginScreen> {
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w600,
-                                color: _isPatientSelected 
-                                  ? const Color(0xFF00B4A6)
-                                  : const Color.fromARGB(255, 2, 2, 2),
+                                color: _isPatientSelected
+                                    ? const Color(0xFF00B4A6)
+                                    : const Color.fromARGB(255, 2, 2, 2),
                               ),
                             ),
                           ],
@@ -201,10 +199,10 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ],
               ),
-              
+
               const SizedBox(height: 20),
-              
-              // Email Field
+
+              // Username Field
               Container(
                 decoration: BoxDecoration(
                   color: Colors.white,
@@ -212,13 +210,13 @@ class _LoginScreenState extends State<LoginScreen> {
                   border: Border.all(color: const Color(0xFFE2E8F0)),
                 ),
                 child: TextField(
-                  controller: _emailController,
+                  controller: _usernameController,
                   decoration: const InputDecoration(
                     prefixIcon: Icon(
                       Icons.person_outline,
                       color: Color(0xFF718096),
                     ),
-                    hintText: 'Email or Username',
+                    hintText: 'Username',
                     hintStyle: TextStyle(
                       color: Color(0xFFA0AEC0),
                       fontSize: 16,
@@ -231,9 +229,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
               ),
-              
+
               const SizedBox(height: 15),
-              
+
               // Password Field
               Container(
                 decoration: BoxDecoration(
@@ -251,9 +249,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     suffixIcon: IconButton(
                       icon: Icon(
-                        _isPasswordVisible 
-                          ? Icons.visibility_off_outlined
-                          : Icons.visibility_outlined,
+                        _isPasswordVisible
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
                         color: const Color(0xFF718096),
                       ),
                       onPressed: () {
@@ -275,9 +273,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
               ),
-              
+
               const SizedBox(height: 10),
-              
+
               // Forgot Password
               // Align(
               //   alignment: Alignment.centerRight,
@@ -295,9 +293,9 @@ class _LoginScreenState extends State<LoginScreen> {
               //     ),
               //   ),
               // ),
-              
+
               const SizedBox(height: 20),
-              
+
               // Login Button
               SizedBox(
                 width: 140,
@@ -307,15 +305,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     // Check if doctor is selected and navigate to doctor dashboard
                     if (!_isPatientSelected) {
                       // Doctor login - navigate to doctor dashboard
-                      Navigator.pushReplacementNamed(context, '/doctor-dashboard');
+                      Navigator.pushReplacementNamed(
+                          context, '/doctor-dashboard');
                     } else {
-                      // Patient login - TODO: Add patient dashboard navigation
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Patient dashboard coming soon!'),
-                          backgroundColor: Color(0xFF00B4A6),
-                        ),
-                      );
+                      // Patient login - navigate to patient dashboard
+                      Navigator.pushReplacementNamed(
+                          context, '/patient-dashboard');
                     }
                   },
                   style: ElevatedButton.styleFrom(
@@ -335,9 +330,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
               ),
-              
+
               const Spacer(flex: 1),
-              
+
               // Sign Up Link
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -372,7 +367,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ],
               ),
-              
+
               const Spacer(flex: 1),
             ],
           ),
